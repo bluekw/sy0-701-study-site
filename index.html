@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CompTIA Security+ (SY0-701) 全書互動教學網</title>
+  <meta name="description" content="依 CompTIA Security+ Study Guide Exam SY0-701 (Mike Chapple, David Seidl) 17 章架構打造之繁體中文教學、實務 Lab 與原創模擬測驗網站。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+TC:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon">S+</div>
+        <div>
+          <div class="brand-title">SY0-701 實戰教學網</div>
+          <div class="brand-sub">Chapple &amp; Seidl 17 章導讀</div>
+        </div>
+      </div>
+
+      <nav class="nav-links" aria-label="主要導覽">
+        <button class="nav-btn active" data-view="dashboard">
+          <span class="nav-left"><span>📊</span><span>總覽儀表板</span></span>
+          <span class="nav-pill">5 領域</span>
+        </button>
+        <button class="nav-btn" data-view="chapters">
+          <span class="nav-left"><span>📘</span><span>17 章節講義</span></span>
+          <span class="nav-pill" id="navChapterPill">0/17</span>
+        </button>
+        <button class="nav-btn" data-view="quiz">
+          <span class="nav-left"><span>🎯</span><span>模擬測驗與 PBQ</span></span>
+          <span class="nav-pill" id="navQuizPill">51+4</span>
+        </button>
+        <button class="nav-btn" data-view="labs">
+          <span class="nav-left"><span>🛠️</span><span>實務 Lab 與速查</span></span>
+          <span class="nav-pill">6 Labs</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-progress">
+        <div class="sidebar-progress-top">
+          <span>全書完成度</span>
+          <span id="sidebarPct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="sidebarFill" style="width: 0%"></div>
+        </div>
+        <div class="muted" style="margin-top:6px; font-size:11.5px;" id="sidebarMistakeHint">錯題本：0 題待複習</div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-tools">
+          <button class="mini-btn" id="exportBtn" title="匯出學習進度 JSON">⬇ 匯出進度</button>
+          <button class="mini-btn" id="importBtn" title="匯入學習進度 JSON">⬆ 匯入進度</button>
+          <input type="file" id="importFile" accept="application/json" style="display:none" />
+        </div>
+        <button class="mini-btn" id="resetBtn" style="width:100%">↺ 重設本機進度</button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="展開選單">☰</button>
+          <div class="page-crumb" id="pageCrumb">總覽儀表板 · Exam SY0-701</div>
+        </div>
+        <div class="topbar-right">
+          <button class="search-trigger" id="searchTrigger" aria-label="全站搜尋">
+            <span class="search-text">🔍 搜尋章節、考綱、Port、縮寫...</span>
+            <span class="kbd">Ctrl K</span>
+          </button>
+          <button class="icon-btn" id="themeToggle" title="切換深淺主題">☀️ 淺色</button>
+        </div>
+      </header>
+
+      <main class="content" id="appView"></main>
+    </div>
+  </div>
+
+  <!-- Global Search Modal -->
+  <div class="modal-backdrop" id="searchModal" role="dialog" aria-modal="true" aria-label="全站搜尋">
+    <div class="modal-box">
+      <div class="modal-input-wrap">
+        <span>🔍</span>
+        <input type="text" id="searchInput" placeholder="輸入關鍵字（例如：Zero Trust、SQLi、443、Modbus、ALE、RPO、PBQ）..." autocomplete="off" />
+        <button class="mini-btn" id="searchClose">ESC</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <!-- Static Data Bundles (Works on GitHub Pages, Local HTTP & file://) -->
+  <script src="data/exam-meta.js"></script>
+  <script src="data/chapters-part1.js"></script>
+  <script src="data/chapters-part2.js"></script>
+  <script src="data/chapters-part3.js"></script>
+  <script src="data/quizzes.js"></script>
+  <script src="data/labs.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
